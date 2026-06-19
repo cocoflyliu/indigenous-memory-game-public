@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>原住民16族記憶對對碰</title>
+    <style>
+        :root {
+            --ink: #3b2f2a;
+            --deep-brown: #5a3825;
+            --clay: #b85f37;
+            --sun: #f4b860;
+            --leaf: #6f8f5b;
+            --sky: #9bc4d8;
+            --cream: #fff8ea;
+            --paper: #fffdf6;
+            --card-front: #ffffff;
+            --card-back-1: #8b3f2f;
+            --card-back-2: #d88a45;
+            --shadow: rgba(76, 45, 28, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
+            color: var(--ink);
+            text-align: center;
+            margin: 0;
+            min-height: 100vh;
+            padding: 28px 16px 36px;
+            background:
+                radial-gradient(circle at 12% 12%, rgba(244,184,96,.42) 0 90px, transparent 92px),
+                radial-gradient(circle at 88% 18%, rgba(155,196,216,.42) 0 110px, transparent 112px),
+                linear-gradient(135deg, rgba(111,143,91,.10) 25%, transparent 25%) 0 0 / 34px 34px,
+                linear-gradient(225deg, rgba(184,95,55,.10) 25%, transparent 25%) 0 0 / 34px 34px,
+                #f7ead4;
+        }
+
+        .page-shell {
+            width: min(1080px, 100%);
+            margin: 0 auto;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            max-width: 840px;
+            margin: 0 auto 18px;
+            padding: 22px 18px 20px;
+            background: rgba(255, 253, 246, 0.9);
+            border: 4px solid #f0d7ad;
+            border-radius: 28px;
+            box-shadow: 0 14px 28px var(--shadow);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 13px;
+            background:
+                repeating-linear-gradient(135deg,
+                    var(--deep-brown) 0 10px,
+                    var(--sun) 10px 20px,
+                    var(--clay) 20px 30px,
+                    var(--leaf) 30px 40px,
+                    var(--sky) 40px 50px);
+            opacity: .92;
+        }
+
+        .hero::before { top: 0; }
+        .hero::after { bottom: 0; }
+
+        h1 {
+            margin: 8px 0 8px;
+            font-size: clamp(2rem, 6vw, 3.4rem);
+            line-height: 1.12;
+            letter-spacing: 1px;
+            color: var(--deep-brown);
+            text-shadow: 0 3px 0 rgba(244,184,96,.38);
+        }
+
+        .subtitle {
+            margin: 0 auto;
+            max-width: 680px;
+            font-size: clamp(1rem, 2.8vw, 1.18rem);
+            line-height: 1.7;
+            color: #65483a;
+            font-weight: 700;
+        }
+
+        .controls {
+            background: rgba(255, 253, 246, 0.94);
+            padding: 18px;
+            border-radius: 26px;
+            border: 3px solid #ead0a3;
+            box-shadow: 0 12px 24px var(--shadow);
+            max-width: 760px;
+            margin: 0 auto 18px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 12px;
+            border-radius: 18px;
+            background: #fff4df;
+            border: 2px dashed rgba(184,95,55,.35);
+        }
+
+        .control-group strong,
+        .control-group > label:first-child {
+            color: var(--deep-brown);
+            font-weight: 900;
+        }
+
+        label {
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        input[type="number"] {
+            width: 86px;
+            padding: 10px 12px;
+            border: 3px solid #e3b980;
+            border-radius: 16px;
+            background: #fffdf6;
+            color: var(--deep-brown);
+            font-size: 1rem;
+            font-weight: 900;
+            text-align: center;
+            outline: none;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--clay);
+            transform: scale(1.18);
+            margin-right: 5px;
+        }
+
+        button {
+            align-self: center;
+            padding: 13px 30px;
+            background: linear-gradient(180deg, #d77b3f, #a64d2e);
+            color: white;
+            border: 0;
+            border-bottom: 5px solid #74321f;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 1.12rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            transition: transform 0.18s, filter 0.18s, border-bottom-width 0.18s;
+            box-shadow: 0 8px 18px rgba(116,50,31,.22);
+        }
+
+        button:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        button:disabled {
+            background: linear-gradient(180deg, #c7b8a4, #9d907f);
+            border-bottom-color: #796e61;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-bar {
+            width: min(760px, 100%);
+            font-size: clamp(1.05rem, 3vw, 1.35rem);
+            font-weight: 900;
+            margin: 0 auto 18px;
+            min-height: 48px;
+            padding: 11px 16px;
+            border-radius: 999px;
+            background: #fffdf6;
+            border: 3px solid #ead0a3;
+            color: var(--deep-brown);
+            box-shadow: 0 8px 18px var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 遊戲面板：改由 JS 動態控制 grid 列數來形成正方形矩陣 */
+        .game-board {
+            display: grid;
+            gap: 12px;
+            margin: 0 auto;
+            perspective: 1000px;
+            justify-content: center;
+            padding: 14px;
+            border-radius: 30px;
+            background: rgba(255,253,246,.42);
+            border: 3px solid rgba(234,208,163,.75);
+            box-shadow: inset 0 0 0 5px rgba(255,255,255,.28), 0 12px 26px var(--shadow);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 120px;
+            aspect-ratio: 3 / 4;
+            cursor: pointer;
+            position: relative;
+            transform: translateZ(0);
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 9px 16px rgba(72, 43, 25, 0.22);
+            border-radius: 18px;
+        }
+
+        .card:hover .card-inner {
+            box-shadow: 0 12px 20px rgba(72, 43, 25, 0.28);
+        }
+
+        .card.flip .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .card-back {
+            background:
+                linear-gradient(45deg, transparent 35%, rgba(255,255,255,.20) 35% 42%, transparent 42% 58%, rgba(255,255,255,.20) 58% 65%, transparent 65%),
+                repeating-linear-gradient(90deg, rgba(255,248,234,.16) 0 8px, transparent 8px 16px),
+                linear-gradient(135deg, var(--card-back-1), var(--card-back-2));
+            color: white;
+            border: 4px solid #f6cf85;
+        }
+
+        .card-back::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 2px dashed rgba(255,255,255,.62);
+            border-radius: 13px;
+        }
+
+        .card-back::after {
+            content: "◆";
+            position: relative;
+            font-size: 2.25em;
+            text-shadow: 0 3px 0 rgba(0,0,0,.15);
+        }
+
+        .card-front {
+            background: var(--card-front);
+            transform: rotateY(180deg);
+            border: 4px solid #8c5034;
+            padding: 10px 8px 8px;
+            gap: 5px;
+            align-items: stretch;
+        }
+
+        .card-front::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 9px;
+            background: repeating-linear-gradient(90deg, var(--clay) 0 12px, var(--sun) 12px 24px, var(--leaf) 24px 36px, var(--sky) 36px 48px);
+        }
+
+        .card-front img {
+            width: 100%;
+            /* 使用 contain 而不是 cover：讓男女分開圖、全身服飾圖都完整顯示，不會被裁切 */
+            height: calc(100% - 42px);
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 12px;
+            background: #ffffff;
+            margin: 8px 0 3px;
+            border: 2px solid rgba(90,56,37,.22);
+            display: block;
+        }
+
+        .card-front span {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+            font-weight: 900;
+            font-size: 0.92em;
+            line-height: 1.12;
+            text-align: center;
+            word-wrap: break-word;
+            color: var(--deep-brown);
+            background: #fff1d1;
+            border-radius: 999px;
+            padding: 4px 5px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 10px 28px;
+            }
+            .hero,
+            .controls {
+                border-radius: 22px;
+            }
+            .control-group {
+                justify-content: flex-start;
+                gap: 10px;
+            }
+            .game-board {
+                gap: 8px;
+                padding: 10px;
+            }
+            .card-front span {
+                font-size: 0.78em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page-shell">
+        <section class="hero">
+            <h1>🌿 原住民16族記憶對對碰 🌿</h1>
+            <p class="subtitle">翻開卡牌，找出同一族群的好朋友！一起認識臺灣原住民族的名字與特色。</p>
+        </section>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="pairCount">挑戰對數 (1-16)：</label>
+            <input type="number" id="pairCount" min="1" max="16" value="8">
+        </div>
+        <div class="control-group">
+            <strong>配對方式：</strong>
+            <label><input type="radio" name="matchType" value="same" checked> 相同圖卡</label>
+            <label><input type="radio" name="matchType" value="gender"> 同族群夥伴</label>
+        </div>
+        <div class="control-group">
+            <strong>遊戲模式：</strong>
+            <label><input type="radio" name="mode" value="memory" checked> 先看 30 秒再挑戰</label>
+            <label><input type="radio" name="mode" value="blind"> 直接翻牌探索</label>
+        </div>
+        <button id="startBtn" onclick="initGame()">開始探險</button>
+    </div>
+
+    <div class="status-bar" id="statusBar">先選好玩法，再按下「開始探險」！</div>
+    
+    <div class="game-board" id="gameBoard"></div>
+    </main>
+
+    <script>
+        // 只需定義族名，圖片檔名會由 JS 自動組合
+        const tribesList = [
+            "阿美族", "泰雅族", "排灣族", "布農族", 
+            "卑南族", "魯凱族", "鄒族", "賽夏族", 
+            "達悟族", "邵族", "噶瑪蘭族", "太魯閣族", 
+            "撒奇萊雅族", "賽德克族", "拉阿魯哇族", "卡那卡那富族"
+        ];
+
+        let hasFlippedCard = false;
+        let lockBoard = true;
+        let firstCard, secondCard;
+        let matchedPairs = 0;
+        let totalPairs = 0;
+        
+        let timerInterval;
+        let memoryTimeout;
+        let secondsElapsed = 0;
+
+        const board = document.getElementById('gameBoard');
+        const statusBar = document.getElementById('statusBar');
+        const startBtn = document.getElementById('startBtn');
+
+        function initGame() {
+            clearInterval(timerInterval);
+            clearTimeout(memoryTimeout);
+            board.innerHTML = '';
+            matchedPairs = 0;
+            secondsElapsed = 0;
+            hasFlippedCard = false;
+            lockBoard = true;
+            firstCard = null;
+            secondCard = null;
+
+            totalPairs = parseInt(document.getElementById('pairCount').value);
+            if (totalPairs < 1) totalPairs = 1;
+            if (totalPairs > 16) totalPairs = 16;
+            
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            const matchType = document.querySelector('input[name="matchType"]:checked').value;
+
+            // 1. 動態計算正方形矩陣的行數
+            const totalCards = totalPairs * 2;
+            const columns = Math.ceil(Math.sqrt(totalCards));
+            // 設定 CSS Grid 的行數與卡牌大小
+            board.style.gridTemplateColumns = `repeat(${columns}, minmax(80px, 120px))`;
+            // 限制最大寬度，確保矩陣居中好看
+            board.style.maxWidth = `${columns * 120 + (columns - 1) * 10}px`; 
+
+            // 2. 準備卡牌資料 (依據配對類型)
+            let selectedTribes = [...tribesList].sort(() => 0.5 - Math.random()).slice(0, totalPairs);
+            let gameCards = [];
+
+            selectedTribes.forEach(tribeName => {
+                if (matchType === 'same') {
+                    // 兩張完全一樣
+                    gameCards.push({ matchKey: tribeName, displayName: tribeName, imgName: `photo/${tribeName}.png` });
+                    gameCards.push({ matchKey: tribeName, displayName: tribeName, imgName: `photo/${tribeName}.png` });
+                } else {
+                    // 一男一女
+                    gameCards.push({ matchKey: tribeName, displayName: `${tribeName}(男)`, imgName: `photo/${tribeName}_M.png` });
+                    gameCards.push({ matchKey: tribeName, displayName: `${tribeName}(女)`, imgName: `photo/${tribeName}_F.png` });
+                }
+            });
+
+            gameCards.sort(() => 0.5 - Math.random()); // 隨機打亂
+
+            // 3. 渲染卡牌
+            gameCards.forEach(cardData => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                // 以 matchKey (族名) 作為配對邏輯的依據，不管圖片是否一樣，同族就能配對
+                card.dataset.tribe = cardData.matchKey; 
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <img src="${cardData.imgName}" alt="${cardData.displayName}" onerror="this.style.display='none'">
+                            <span>${cardData.displayName}</span>
+                        </div>
+                        <div class="card-back"></div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+
+            startBtn.disabled = true;
+            if (mode === 'memory') {
+                startMemoryMode();
+            } else {
+                startGameTimer();
+            }
+        }
+
+        function startMemoryMode() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.add('flip'));
+            
+            let timeLeft = 30;
+            statusBar.innerText = `觀察時間：${timeLeft} 秒後卡牌會蓋起來`;
+
+            const countdownInterval = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    statusBar.innerText = `觀察時間：${timeLeft} 秒後卡牌會蓋起來`;
+                } else {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+
+            memoryTimeout = setTimeout(() => {
+                cards.forEach(card => card.classList.remove('flip'));
+                startGameTimer();
+            }, 30000);
+        }
+
+        function startGameTimer() {
+            lockBoard = false;
+            startBtn.disabled = false;
+            startBtn.innerText = "重新挑戰";
+            
+            statusBar.innerText = `挑戰開始！計時：0 秒`;
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                statusBar.innerText = `正在探險中！計時：${secondsElapsed} 秒`;
+            }, 1000);
+        }
+
+        function flipCard() {
+            if (lockBoard) return;
+            if (this === firstCard) return;
+
+            this.classList.add('flip');
+
+            if (!hasFlippedCard) {
+                hasFlippedCard = true;
+                firstCard = this;
+                return;
+            }
+
+            secondCard = this;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            // 使用 dataset.tribe (純族群名稱) 來判斷是否為一對
+            let isMatch = firstCard.dataset.tribe === secondCard.dataset.tribe;
+
+            if (isMatch) {
+                disableCards();
+            } else {
+                unflipCards();
+            }
+        }
+
+        function disableCards() {
+            firstCard.removeEventListener('click', flipCard);
+            secondCard.removeEventListener('click', flipCard);
+            resetBoard();
+            
+            matchedPairs++;
+            if (matchedPairs === totalPairs) {
+                clearInterval(timerInterval);
+                setTimeout(() => {
+                    statusBar.innerText = `🎉 太棒了！全部配對成功，總共花費：${secondsElapsed} 秒 🎉`;
+                    alert(`太棒了！你找出了所有原住民族群夥伴，總花費時間為 ${secondsElapsed} 秒！`);
+                }, 500);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true;
+            setTimeout(() => {
+                firstCard.classList.remove('flip');
+                secondCard.classList.remove('flip');
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [hasFlippedCard, lockBoard] = [false, false];
+            [firstCard, secondCard] = [null, null];
+        }
+    </script>
+</body>
+</html>
